@@ -15,6 +15,7 @@ import (
 
 var (
 	addon     = hub.Addon
+	DryRun    = false
 	BinDir    = ""
 	SharedDir = ""
 	CacheDir  = ""
@@ -29,6 +30,7 @@ var (
 
 func init() {
 	Dir, _ = os.Getwd()
+	DryRun = env.GetBool("DRY_RUN", false)
 	OptDir = path.Join(Dir, "opt")
 	SharedDir = env.Get(hub.EnvSharedDir, "/tmp/shared")
 	CacheDir = env.Get(hub.EnvCacheDir, "/tmp/cache")
@@ -83,10 +85,13 @@ func main() {
 		}
 		//
 		// Fetch application.
-		addon.Activity("Fetching application.")
-		application, err := addon.Task.Application()
-		if err != nil {
-			return
+		var application *api.Application
+		if !DryRun {
+			addon.Activity("Fetching application.")
+			application, err = addon.Task.Application()
+			if err != nil {
+				return
+			}
 		}
 		//
 		// Apply profile.
@@ -96,16 +101,21 @@ func main() {
 		}
 		//
 		// Build assets.
-		err = d.Mode.Build(application)
-		if err != nil {
-			return
+		if !DryRun {
+			err = d.Mode.Build(application)
+			if err != nil {
+				return
+			}
 		}
 		err = d.Rules.Build()
 		if err != nil {
 			return
 		}
 		//
-		// Run the analyzer.
+		if DryRun {
+			err = reportEffectiveRules(d)
+			return
+		}
 
 		analyzer := Analyzer{}
 		analyzer.Data = d
