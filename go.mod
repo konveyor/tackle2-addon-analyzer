@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/jortel/go-utils v0.1.5
-	github.com/konveyor/analyzer-lsp v0.9.0-beta.1.0.20260318171141-1e9eb64d6989
+	github.com/konveyor/analyzer-lsp v0.10.0-beta.1.0.20261214181056-de37f2cdb8ac
 	github.com/konveyor/tackle2-hub/shared v0.0.0-20260317144527-dcbbf2c28635
 	github.com/onsi/gomega v1.31.1
 	go.lsp.dev/uri v0.3.0
@@ -23,7 +23,7 @@ require (
 	github.com/bufbuild/protocompile v0.10.0 // indirect
 	github.com/cbroglie/mustache v1.4.0 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/dlclark/regexp2 v1.11.4 // indirect
+	github.com/dlclark/regexp2/v2 v2.3.0 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
 	github.com/golang-jwt/jwt/v5 v5.2.2 // indirect
